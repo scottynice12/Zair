@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Batman Goodbye · Zair | Dark Knight Farewell</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none; /* keeps cinematic feel, text still selectable if needed */
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 30% 10%, #0b0c10, #030405);
+      font-family: 'Segoe UI', 'Roboto', 'Poppins', system-ui, -apple-system, 'Cinema', 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* === DYNAMIC BATMAN SKY & GOTHAM ELEMENTS === */
+    .bat-sky {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* giant bat symbol watermark (iconic) */
+    .bat-symbol-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80vw;
+      max-width: 700px;
+      opacity: 0.08;
+      transition: opacity 0.3s ease;
+    }
+
+    /* bat signal glow effect (radiant spotlight) */
+    .bat-signal {
+      position: absolute;
+      bottom: 10%;
+      left: 5%;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255, 200, 50, 0.2) 0%, rgba(255, 160, 0, 0) 75%);
+      border-radius: 50%;
+      filter: blur(18px);
+      animation: pulseGlow 8s infinite alternate;
+      pointer-events: none;
+    }
+
+    .bat-signal-right {
+      left: auto;
+      right: 5%;
+      bottom: 15%;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, rgba(200, 120, 0, 0) 70%);
+      animation: pulseGlow 6s infinite alternate-reverse;
+    }
+
+    /* floating tiny bats (CSS magic) */
+    .floating-bat {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.2;
+      pointer-events: none;
+      user-select: none;
+      animation: floatBat 20s infinite linear;
+    }
+
+    @keyframes floatBat {
+      0% {
+        transform: translateY(0vh) translateX(-10px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.25;
+      }
+      90% {
+        opacity: 0.2;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(20px) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulseGlow {
+      0% {
+        opacity: 0.2;
+        transform: scale(0.9);
+      }
+      100% {
+        opacity: 0.45;
+        transform: scale(1.3);
+      }
+    }
+
+    /* gotham city silhouette (background depth) */
+    .gotham-skyline {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      background: repeating-linear-gradient(90deg, 
+        #0a0a0e 0px, #0a0a0e 30px,
+        #111216 30px, #111216 45px,
+        #050508 45px, #050508 70px);
+      background-size: 70px 100%;
+      mask-image: linear-gradient(to top, black 60%, transparent);
+      -webkit-mask-image: linear-gradient(to top, black 60%, transparent);
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+      box-shadow: 0 -15px 35px rgba(0,0,0,0.5);
+    }
+
+    /* additional building silhouettes with pseudo-elements */
+    .gotham-skyline::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path fill="%23111118" d="M0,80L30,75L45,85L70,70L95,90L115,65L140,85L160,60L185,78L210,50L235,82L260,72L290,90L310,50L335,75L360,95L385,60L410,85L440,65L465,80L490,50L515,70L540,90L565,45L590,78L615,60L640,85L665,40L690,70L720,90L745,55L770,80L795,45L820,68L850,85L875,50L900,76L925,90L950,55L975,72L1000,85L1025,48L1050,68L1080,78L1105,50L1130,70L1155,88L1180,52L1200,65L1200,120L0,120Z"/><path fill="%230d0d12" d="M0,100L35,92L60,105L90,85L120,97L150,80L175,99L210,75L240,93L265,82L295,100L320,73L350,88L380,102L410,78L440,95L465,75L495,92L520,70L550,86L580,101L610,76L640,90L670,70L695,88L725,99L755,78L785,92L815,70L845,85L875,102L905,78L935,89L965,72L995,86L1025,100L1055,80L1085,92L1115,74L1145,88L1175,70L1200,82L1200,120L0,120Z"/></svg>') repeat-x bottom;
+      background-size: 1200px 120px;
+      opacity: 0.4;
+    }
+
+    /* MAIN CARD */
+    .farewell-card {
+      position: relative;
+      z-index: 20;
+      max-width: 650px;
+      width: 100%;
+      background: rgba(8, 8, 12, 0.78);
+      backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      border: 1px solid rgba(218, 165, 32, 0.55);
+      border-top: 2px solid rgba(255, 215, 0, 0.7);
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(218, 165, 32, 0.2) inset, 0 0 18px rgba(255, 200, 0, 0.2);
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .farewell-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 32px 55px -15px black, 0 0 0 2px rgba(255, 200, 0, 0.35) inset;
+      border-color: #f5b81b;
+    }
+
+    .card-inner {
+      padding: 2.4rem 2rem 2.8rem;
+      background: radial-gradient(ellipse at 20% 30%, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+    }
+
+    /* bat emblem corner */
+    .bat-emblem {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      width: 48px;
+      height: 48px;
+      opacity: 0.55;
+      transition: all 0.2s;
+    }
+
+    .farewell-card:hover .bat-emblem {
+      opacity: 0.9;
+      filter: drop-shadow(0 0 4px gold);
+    }
+
+    /* heading style */
+    .goodbye-tag {
+      font-family: 'Cinzel', 'Georgia', serif;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #e3b87c;
+      border-left: 3px solid #f5b81b;
+      padding-left: 12px;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      text-shadow: 0 0 3px rgba(0,0,0,0.5);
+    }
+
+    .recipient-name {
+      font-size: 3.2rem;
+      font-weight: 800;
+      font-family: 'Cinzel', 'Times New Roman', serif;
+      background: linear-gradient(135deg, #F9E2A1, #D4AF37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.25rem;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #dcb45a, #b88b2f, #dcb45a, transparent);
+      width: 100%;
+      margin: 1rem 0 1.4rem 0;
+    }
+
+    .message-content {
+      font-size: 1.27rem;
+      line-height: 1.55;
+      color: #ece4d7;
+      font-weight: 400;
+      font-family: 'Inter', 'Poppins', system-ui;
+      margin: 1.5rem 0 1.8rem;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.4);
+    }
+
+    .message-content p {
+      margin-bottom: 1rem;
+    }
+
+    .signature {
+      margin-top: 1.8rem;
+      text-align: right;
+      font-family: 'Caveat', 'Brush Script MT', cursive;
+      font-size: 2rem;
+      color: #f7e4b7;
+      border-top: 1px dashed rgba(218, 165, 32, 0.4);
+      padding-top: 1.2rem;
+      letter-spacing: 1px;
+      font-weight: 500;
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .signature i {
+      font-size: 1.7rem;
+      filter: drop-shadow(0 0 3px #b8860b);
+    }
+
+    .bat-icon-small {
+      font-size: 1.3rem;
+      margin-right: 6px;
+      opacity: 0.8;
+    }
+
+    .asu-mention {
+      display: inline-block;
+      background: rgba(155, 35, 53, 0.2);
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #e6bc84;
+      border: 0.5px solid #ab7e40;
+      margin-left: 4px;
+    }
+
+    /* custom footer / github nod */
+    .github-note {
+      margin-top: 1.6rem;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #887e6e;
+      border-top: 1px solid rgba(100, 80, 40, 0.3);
+      padding-top: 1rem;
+      font-family: monospace;
+      letter-spacing: 0.3px;
+    }
+
+    .github-note a {
+      color: #c9aa5f;
+      text-decoration: none;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      body {
+        padding: 1rem;
+      }
+      .recipient-name {
+        font-size: 2.3rem;
+      }
+      .message-content {
+        font-size: 1.05rem;
+      }
+      .signature {
+        font-size: 1.6rem;
+      }
+      .card-inner {
+        padding: 1.6rem;
+      }
+    }
+
+    /* extra bat symbol (SVG) for watermark */
+    .svg-bat-watermark {
+      width: 100%;
+      height: auto;
+      fill: #f5cf7b;
+    }
+  </style>
+  <!-- google fonts for elegant gothic + handwriting vibes -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Inter:opsz,wght@14..32,300;14..32,500;14..32,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- background batman atmosphere -->
+  <div class="bat-sky">
+    <!-- Giant bat signal watermark -->
+    <div class="bat-symbol-watermark">
+      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" style="fill: #eeb73b; width: 100%; height: auto;">
+        <path d="M256 32L32 256l96 96 128-128 128 128 96-96L256 32zM256 416L32 192l64-64 160 160 160-160 64 64-224 224z" fill="currentColor" opacity="0.9"/>
+        <path d="M256 480L0 224l64-64 192 192 192-192 64 64-256 256z" fill="currentColor" opacity="0.6"/>
+      </svg>
+    </div>
+    <!-- dynamic bat-signal spots -->
+    <div class="bat-signal"></div>
+    <div class="bat-signal bat-signal-right"></div>
+    <!-- flying bat silhouettes (tiny icons) -->
+    <div class="floating-bat" style="top: 15%; left: 12%; animation-duration: 18s;">🦇</div>
+    <div class="floating-bat" style="top: 75%; left: 88%; animation-duration: 22s; animation-delay: -5s;">🦇</div>
+    <div class="floating-bat" style="top: 45%; left: 91%; animation-duration: 25s; animation-delay: -2s;">🦇</div>
+    <div class="floating-bat" style="top: 20%; left: 85%; animation-duration: 19s; animation-delay: -8s;">🦇</div>
+    <div class="floating-bat" style="top: 60%; left: 7%; animation-duration: 27s; animation-delay: -1s;">🦇</div>
+    <div class="floating-bat" style="top: 85%; left: 23%; animation-duration: 21s; animation-delay: -11s;">🦇</div>
+  </div>
+  <div class="gotham-skyline"></div>
+
+  <!-- MAIN FAREWELL CARD for ZAIR -->
+  <div class="farewell-card">
+    <div class="card-inner">
+      <!-- bat emblem svg (small) -->
+      <div class="bat-emblem">
+        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4L8 28L18 38L32 24L46 38L56 28L32 4Z" fill="#E7B42C" stroke="#2C1A0A" stroke-width="1.2"/>
+          <path d="M32 60L4 32L12 24L32 44L52 24L60 32L32 60Z" fill="#F4CF6E" stroke="#AA7C38" stroke-width="1"/>
+          <circle cx="22" cy="30" r="1.8" fill="#110E07"/>
+          <circle cx="42" cy="30" r="1.8" fill="#110E07"/>
+        </svg>
+      </div>
+
+      <div class="goodbye-tag">⚡ GOTHAM FAREWELL · LEGACY ⚡</div>
+      <div class="recipient-name">ZAIR</div>
+      <div class="divider"></div>
+
+      <div class="message-content">
+        <p>🦇 Dear Zair,</p>
+        <p>I always enjoyed the movies you chose for us to watch and your kind spirit to get along with everybody. I know you will do great things at <span class="asu-mention">⚔️ ASU Sun Devils ⚔️</span> and I will always appreciate our connection.</p>
+        <p style="font-style: italic; margin-top: 0.5rem;">The Bat-signal will always shine for allies like you.</p>
+      </div>
+
+      <div class="signature">
+        <span class="bat-icon-small">🦇</span> Love, Scott.
+      </div>
+
+      <div class="github-note">
+        🖤 farewell · committed with honor · repo: zair/goodbye-batman 🖤<br>
+        <span style="font-size: 0.65rem;">"dark knight rises, and so will you"</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- subtle javascript for extra atmospheric pulse (optional) -->
+  <script>
+    (function() {
+      // just a little dynamic glow effect matching batman vibe
+      const card = document.querySelector('.farewell-card');
+      if(card) {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const xPercent = (x / rect.width) * 100;
+          const yPercent = (y / rect.height) * 100;
+          card.style.setProperty('--glow-x', `${xPercent}%`);
+          card.style.setProperty('--glow-y', `${yPercent}%`);
+          // dynamic inner shadow effect on hover (smooth)
+          card.style.boxShadow = `0 25px 45px -12px black, 0 0 0 1px rgba(218,165,32,0.5) inset, 0 0 20px rgba(255, 200, 0, 0.3), inset 0 0 10px rgba(255,200,0,0.1)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.boxShadow = '';
+        });
+      }
+      // create little flicker effect on bat-signal elements
+      const signals = document.querySelectorAll('.bat-signal');
+      setInterval(() => {
+        signals.forEach(sig => {
+          const intensity = Math.random() * 0.2 + 0.2;
+          if(sig.classList.contains('bat-signal-right')) {
+            sig.style.background = `radial-gradient(circle, rgba(255, 200, 50, ${intensity * 0.5}) 0%, rgba(255, 160, 0, 0) 75%)`;
+          } else {
+            sig.style.background = `radial-gradient(circle, rgba(255, 210, 70, ${intensity * 0.55}) 0%, rgba(255, 140, 0, 0) 75%)`;
+          }
+        });
+      }, 1800);
+    })();
+  </script>
+</body>
+</html>
